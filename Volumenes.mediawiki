@@ -1,4 +1,5 @@
 Los volumenes en K8s nos permite mantener la persistencia en los contenedores, por ende la informacion que se guarde en estos no muere con el contenedor sino que persiste.
+
 Tipos de volumenes
 1) EmptyDir: persiste a nivel del pod. se suele utilizar para log o cache.
 
