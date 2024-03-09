@@ -109,3 +109,22 @@ kubectl config view
 
 
 Group:
+
+
+Services Account: 
+  Command:
+   Ver:
+    Kubectl get sa
+<img width="245" alt="image" src="https://github.com/jovares/K8s/assets/20861008/784b808c-d392-4240-abc6-90b9b3113a95">
+   definicion:
+    kubectl describe sa default
+<img width="336" alt="image" src="https://github.com/jovares/K8s/assets/20861008/cc913705-f762-47fa-8aa3-b27510fb7fb4">
+    kubectl get sa default -o yaml
+<img width="356" alt="image" src="https://github.com/jovares/K8s/assets/20861008/6d6e50f8-d66a-4a4c-aa70-7e5b5f07751b">
+
+
+
+
+
+
+
