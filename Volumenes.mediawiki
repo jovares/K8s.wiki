@@ -3,23 +3,109 @@ Los volumenes en K8s nos permite mantener la persistencia en los contenedores, p
 Tipos de volumenes
 
 1) EmptyDir: persiste a nivel del pod. se suele utilizar para log o cache.
-
 2) HostPath: este se crea en los host o Worker, y los contenedores hosteados en estos pueden hacer uso de dichos volumenes.
-
 3) Cloud Volumen: 
 
 Persistent Volumen
 
 PV: es el encargado de crear los discos donde se va a almacenar los datos.
+command:
+ver:
+- kubectl get vp
+
 Persistent Volumes support three types of access modes.
   ReadOnlyMany
   ReadWriteOnce: solamente un contenedor puede montar este PV
   ReadWriteMany
 
+StoragesClass
+
+Command:
+ver: 
+- kubectl get sc
+
+Aprovisionamiento dinamico
+
+
 PVC: es la reclamacion de un PV.
 NOTA: el estado Bound en un PVC, significa que se pudo unir a un PV
 
 si se elimina un PVC
-1) Retain
-2) Recycle: elimina la Data con el fin de reutilizar el PV y el recurso de Data en Nube
+1) Retain: deja la informacion, solamente que ya no esta disponible para otro pvc
+2) Recycle: elimina la Data con el fin de reutilizar el PV y el recurso de Data en Nube. 
 3) Delete: al borrar el PVC se borra el PV y el recurso de Data en Nube
+
+cuando se crea un pv, por default del RECLAIM POLICY es Retain
+
+para cambiar la policita de Retaim se ejecuta el siguiente comando.
+kubeclt edit pv <nombre del pv>
+Nota: el edit se puede utilizar en cualquier objecto de k8s
+
+RBA - RBAC (Role Base Access Control)
+
+Validar si RBAC esta habilitado
+Command:
+kubectl cluster-info dump | grep authrization-mode
+<img width="323" alt="image" src="https://github.com/jovares/K8s/assets/20861008/6c1ecf2f-e5f6-4301-b4dc-46f85b979771">
+
+saltar entre contextos
+kubectl config get-contexts
+
+
+
+Role: conjunto de reglas para el acceso a recursos, el cual aplica a un determinado Namespace
+se definen resource (pod - deploment - etc) y verb (list - created - deleted - updated)
+Command
+Ver
+kubectl get roles
+
+<img width="274" alt="image" src="https://github.com/jovares/K8s/assets/20861008/26964abe-a117-44ad-9cab-be90e4ca46b9">
+
+
+1) ClusterRole: conjunto de reglas para el acceso a recursos, el cual aplica a nivel de Cluster
+   command: 
+      ver:
+        kubectl get clusterrole
+
+2) Rolebinding: Asocia un role a un usuario
+3) ClusterRolebinding:Asocia un Clusterole a un usuario
+
+User: 
+Validar el usuario en uso:
+kubectl config current-context
+
+<img width="323" alt="image" src="https://github.com/jovares/K8s/assets/20861008/44841951-714b-418f-b8c1-25d39918bee4">
+
+ver la ip del Cluster:
+Command:
+kubectl cluster-info
+<img width="604" alt="image" src="https://github.com/jovares/K8s/assets/20861008/7fa56c88-927c-441c-853e-bfbcbf3d1303">
+
+Crear un certificado
+
+en el cluster de K8s hay una CA 
+minikube start --vm-driver=none  --extra-config=apiserver.authorization-mode=RBAC
+
+## Create keys and sign
+openssl genrsa -out user.key 2048
+openssl req -new -key user.key -out ricardo.csr -subj "/CN=user/O=dev"
+sudo openssl x509 -req -in user.csr -CA /root/.minikube/ca.crt -CAkey /root/.minikube/ca.key -CAcreateserial -out user.crt -days 500
+openssl x509 -in  user.crt  -noout -text
+
+## Isolated env
+kubectl config view  | grep server
+docker run --rm -ti -v $PWD:/test -w /test  -v /root/.minikube/ca.crt:/ca.crt -v /usr/bin/kubectl:/usr/bin/kubectl alpine sh
+
+## Configure kubectl for user
+kubectl config set-cluster minikube --server=https://192.168.1.140:8443 --certificate-authority=/ca.crt
+kubectl config set-credentials user --client-certificate=user.crt --client-key=user.key
+kubectl config set-context user --cluster=minikube --user=user
+kubectl config use-context user
+
+validar el CA en el cluster
+Command:
+kubectl config view
+<img width="302" alt="image" src="https://github.com/jovares/K8s/assets/20861008/7391c5e3-4b20-4aa6-9560-8b00b20077eb">
+
+
+Group:
