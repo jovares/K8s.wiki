@@ -7,5 +7,9 @@ kubectl get -o yaml <deployment>
 Watch <Comand>
 <img width="248" alt="image" src="https://github.com/jovares/K8s/assets/20861008/559291de-1ac8-497c-a6cb-834162ffeb89">
 ## Estresar la cpu de los pods
+kubectl run apache-bench -i --tty --rm --image=httpd -- ab -n 500000 -c 1000 http://httpd.default.svc.cluster.local/
+-n: numero de request que se va hacer
+-c: numero de request concurrentes.
+
  
  
