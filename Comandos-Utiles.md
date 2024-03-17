@@ -10,6 +10,9 @@ Watch <Comand>
 kubectl run apache-bench -i --tty --rm --image=httpd -- ab -n 500000 -c 1000 http://httpd.default.svc.cluster.local/
 -n: numero de request que se va hacer
 -c: numero de request concurrentes.
+## Editar un POD
+kubectl edit <POD , hpa, etc>
+<img width="250" alt="image" src="https://github.com/jovares/K8s/assets/20861008/83d146d3-7fe5-4fde-b17c-0720d6a9a8f1">
 
  
  
