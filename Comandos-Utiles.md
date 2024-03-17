@@ -3,4 +3,9 @@ Command.
  kubectl run httpd --image= <image> --requests=cpu=100m --limits=cpu=200m --expose --port=80
 ## Ver un deploy en formato Yaml
 kubectl get -o yaml <deployment>
+## Correr un comando cada 2 segundo
+Watch <Comand>
+<img width="248" alt="image" src="https://github.com/jovares/K8s/assets/20861008/559291de-1ac8-497c-a6cb-834162ffeb89">
+## Estresar la cpu de los pods
+ 
  
