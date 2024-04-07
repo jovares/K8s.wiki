@@ -17,6 +17,23 @@ kubectl edit <POD , hpa, etc>
 kubectl get all
 <img width="362" alt="image" src="https://github.com/jovares/K8s/assets/20861008/74443a76-2792-49b7-80c6-61bfaa474700">
 
+## Actualiza Objectos
+*  `kubeclt edit deployments nginx`
+*  `kubeclt replace -f naginx.yaml`
+*  `kubeclt replace --force -f naginx.yaml`
+
+## Escarla pods
+  *  `kubeclt scale deployment neginx --replicas=5`
+
+## Generar un manifiesto de POD
+ * `kubectl run nginx --image=nginx --dry-run=client -o yaml`
+
+## Generar un manifiesto de Services
+* `kubectl expose pod redis --port=6379 --name redis-service --dry-run=client -o yaml`
+
+## crear un pod y exponerlo 
+* `kubectl run httpd --image=<images> --port=<port> --expose=true`
+
 
  
  
