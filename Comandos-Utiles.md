@@ -34,6 +34,10 @@ kubectl get all
 ## crear un pod y exponerlo 
 * `kubectl run httpd --image=<images> --port=<port> --expose=true`
 
+## Ver los pod por Labels
+* `kubectl get pods --selector env=dev`
+* `kubectl get pods --selector env=dev --no-headers`
+
 
  
  
