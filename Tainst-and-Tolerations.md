@@ -14,3 +14,12 @@ Ejemplo:
 * `kubectl taint nodes node1 key=blue:NoSchedule`
 
 <img width="208" alt="image" src="https://github.com/jovares/K8s/assets/20861008/d7a63be0-65c7-4967-b69d-5a20c39da243">
+
+## Quitar un taint de un node
+  * `kubectl taint nodes foo dedicated:NoSchedule-`
+
+ Ejem:
+   
+<img width="393" alt="image" src="https://github.com/jovares/K8s/assets/20861008/2cd2dc5f-507d-4ea4-935c-78bd7660df46">
+                                    
+
