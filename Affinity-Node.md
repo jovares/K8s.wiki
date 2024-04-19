@@ -8,3 +8,6 @@ Comando:
 
 ![image](https://github.com/jovares/K8s/assets/20861008/f50f5a30-d620-4a3e-b990-3fa3f90efe0b)
 
+![image](https://github.com/jovares/K8s/assets/20861008/21fe6db6-f962-4b31-97be-5dd32a1cc9d1)
+
+
