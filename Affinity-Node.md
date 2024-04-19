@@ -5,3 +5,6 @@ Comando:
 * ` kubectl label nodes <your-node-name> <Labels>`
 
 <img width="500" alt="image" src="https://github.com/jovares/K8s/assets/20861008/3532ca12-a10f-486d-aa39-195a5eb1c691">
+
+![image](https://github.com/jovares/K8s/assets/20861008/f50f5a30-d620-4a3e-b990-3fa3f90efe0b)
+
