@@ -38,6 +38,9 @@ kubectl get all
 * `kubectl get pods --selector env=dev`
 * `kubectl get pods --selector env=dev --no-headers`
 
+## Extraer el yaml de un pod.
+* `kubectl get pod <pod> -o yaml > <pod>.yaml`
+
 
  
  
