@@ -24,6 +24,11 @@ Podemos definir limits y request por defecto a nivel de NS
 
 ![image](https://github.com/jovares/K8s/assets/20861008/20de1d02-4485-4d74-bb7c-d1b66f66f9a7)
 
+## ResourceQuota
+se utiliza para especificar unas cuotas por Nodos
+ 
+![image](https://github.com/jovares/K8s/assets/20861008/f74a96d8-8edc-4320-ac0c-0d8fc61e9d02)
+
 
 * `kubectl get resourcequota -A`
 * `kubectl describe resourcequota nuvalab-resource-quota -n <Namespaces>`
