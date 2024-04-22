@@ -41,6 +41,8 @@ kubectl get all
 ## Extraer el yaml de un pod.
 * `kubectl get pod <pod> -o yaml > <pod>.yaml`
 
+## Reemplazar un pod con un Yaml
+* `k replace --force -f <file.yml>`
 
  
  
