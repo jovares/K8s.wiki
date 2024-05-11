@@ -44,5 +44,6 @@ kubectl get all
 ## Reemplazar un pod con un Yaml
 * `k replace --force -f <file.yml>`
 
- 
+## Deployar un .yaml en un namespace
+* 'kubectl apply -f <file.yaml> --namespace <name-namespace>'
  
